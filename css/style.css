@@ -49,6 +49,26 @@
 #profile-dropdown a + a {
   border-top: 1px solid #eee;
 }
+/* Profile view */
+.profile-section {
+  margin: 18px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+.profile-section label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.profile-section input,
+.profile-section select {
+  width: 100%;
+  box-sizing: border-box;
+}
+.profile-msg {
+  margin-top: 4px;
+  font-size: 0.9em;
+}
 /* Header top row: hamburger left, profile right */
 #header-top {
   display: flex;
@@ -119,6 +139,7 @@ body {
   margin: 0 auto;
   padding: 20px;
   background: #fafafa;
+  color : #333;
 }
 input, button {
   padding: 8px;
@@ -225,6 +246,52 @@ input, button {
   border: 1px solid #ddd;
   border-radius: 6px;
   background: white;
+}
+/* Dark mode */
+body.dark {
+  background: #2b2b2b;
+  color: #f0f0f0;
+}
+body.dark #app-header,
+body.dark .wishlist-header,
+body.dark .profile-section {
+  border-color: #555;
+}
+body.dark #profile-dropdown,
+body.dark #user-dropdown,
+body.dark #add-gift-form {
+  background: #3a3a3a;
+  border-color: #555;
+  color: #f0f0f0;
+}
+body.dark #profile-dropdown a,
+body.dark #user-dropdown a {
+  color: #f0f0f0;
+}
+body.dark #profile-dropdown a:hover,
+body.dark #user-dropdown a:hover {
+  background: #4a4a4a;
+}
+body.dark #profile-dropdown a + a,
+body.dark #user-dropdown a + a,
+body.dark #wishlist-list li {
+  border-color: #444;
+}
+body.dark .gift-description {
+  color: #bbb;
+  border-color: #555;
+}
+body.dark input,
+body.dark select {
+  background: #3a3a3a;
+  color: #f0f0f0;
+  border: 1px solid #555;
+}
+body.dark #user-menu-btn {
+  color: #f0f0f0;
+}
+body.dark #profile-link {
+  color: #6aa9ff;
 }
 
 /* Mobile adjustments */

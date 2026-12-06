@@ -5,6 +5,8 @@ import { addGift } from './wishlistData.js';
 import { requestPasswordReset } from './passwordReset.js';
 import { renderUserMenu } from './userList.js';
 import { renderOtherWishlist } from './viewWishList.js';
+import { applySavedTheme, saveTheme } from './settingsUI.js';
+import { renderProfile, setupProfileHandlers } from './profileUI.js';
 import { signOut } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
 import { doc, getDoc, setDoc }
   from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
@@ -34,6 +36,7 @@ async function handleLogin(user) {
 
   await renderWishlist(user.uid);
   await renderUserMenu(user.uid, onSelectUser);
+  await applySavedTheme(user.uid);
 }
 
 async function onSelectUser(uid, isSelf) {
@@ -43,6 +46,10 @@ async function onSelectUser(uid, isSelf) {
 
   const myView = document.getElementById('my-wishlist-view');
   const otherView = document.getElementById('other-wishlist-view');
+  const profileView = document.getElementById('profile-view');
+
+  profileView.classList.add('hidden');
+  document.getElementById('settings-view').classList.add('hidden');
 
   if (isSelf) {
     otherView.classList.add('hidden');
@@ -85,16 +92,32 @@ document.getElementById('menu-logout').addEventListener('click', async (e) => {
   await signOut(auth);
 });
 
-document.getElementById('menu-profile').addEventListener('click', (e) => {
+document.getElementById('menu-profile').addEventListener('click', async (e) => {
   e.preventDefault();
   document.getElementById('profile-dropdown').classList.add('hidden');
-  console.log('Profile clicked');
+  document.getElementById('my-wishlist-view').classList.add('hidden');
+  document.getElementById('other-wishlist-view').classList.add('hidden');
+  document.getElementById('settings-view').classList.add('hidden');   // ← add this
+  document.getElementById('profile-view').classList.remove('hidden');
+  const user = auth.currentUser;
+  if (!user) return;
+  await renderProfile(user.uid);
 });
 
-document.getElementById('menu-settings').addEventListener('click', (e) => {
+document.getElementById('menu-settings').addEventListener('click', async (e) => {
   e.preventDefault();
   document.getElementById('profile-dropdown').classList.add('hidden');
-  console.log('Settings clicked');
+  document.getElementById('my-wishlist-view').classList.add('hidden');
+  document.getElementById('other-wishlist-view').classList.add('hidden');
+  document.getElementById('profile-view').classList.add('hidden');
+  document.getElementById('settings-view').classList.remove('hidden');
+
+  const user = auth.currentUser;
+  if (user) {
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    const theme = snap.exists() ? (snap.data().theme || 'light') : 'light';
+    document.getElementById('theme-select').value = theme;
+  }
 });
 
 // ----- Add Gift form toggle -----
@@ -131,6 +154,14 @@ document.getElementById('save-gift-btn').addEventListener('click', async () => {
 });
 
 setupAuth(handleLogin, null);
+
+setupProfileHandlers((newDisplayName) => {
+    document.getElementById('profile-link').textContent = newDisplayName;
+  });
+
+document.getElementById('theme-select').addEventListener('change', async (e) => {
+  await saveTheme(e.target.value);
+});
 
 // ----- Forgot Password -----
 const resetForm = document.getElementById('reset-form');

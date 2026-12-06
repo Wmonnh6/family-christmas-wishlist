@@ -65,6 +65,49 @@
       <h3 id="other-wishlist-title"></h3>
       <ul id="other-wishlist-list"></ul>
     </div>
+        <div id="profile-view" class="hidden">
+      <h3>Profile Settings</h3>
+
+      <div class="profile-section">
+        <label>Display Name</label>
+        <input type="text" id="profile-name-input" placeholder="Enter a display name">
+        <button id="save-name-btn" class="save-btn">Save Name</button>
+        <p id="name-msg" class="profile-msg"></p>
+      </div>
+
+      <div class="profile-section">
+        <label>Email</label>
+        <p id="profile-email-display"></p>
+        <input type="email" id="profile-email-input" placeholder="New email">
+        <button id="change-email-btn" class="save-btn">Send Verification Email</button>
+        <p id="email-msg" class="profile-msg"></p>
+      </div>
+
+      <div class="profile-section">
+        <label>Change Password</label>
+        <input type="password" id="profile-current-password" placeholder="Current password">
+        <input type="password" id="profile-password-input" placeholder="New password">
+        <button id="change-password-btn" class="save-btn">Update Password</button>
+        <p id="password-msg" class="profile-msg"></p>
+      </div>
+
+      <div class="profile-section">
+        <label>Partner</label>
+        <select id="profile-partner-select"></select>
+        <button id="save-partner-btn" class="save-btn">Save Partner</button>
+        <p id="partner-msg" class="profile-msg"></p>
+      </div>
+    </div>
+        <div id="settings-view" class="hidden">
+      <h3>Settings</h3>
+      <div class="profile-section">
+        <label>Theme</label>
+        <select id="theme-select">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="./js/main.js"></script>
