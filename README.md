@@ -58,25 +58,7 @@ Only one account (the admin) can run or reset the draw. Everyone else sees their
 
 ## 📁 Project Structure
 
-family-christmas/
-├── index.html # Single page; contains all view containers
-├── README.md # This file
-├── css/
-│ └── style.css # All styles (light + dark mode, mobile)
-└── js/
-├── firebase.js # Firebase init; exports auth and db
-├── main.js # Entry point; wires everything together
-├── auth.js # Login form + auth state listener
-├── passwordReset.js # Sends Firebase password reset email
-├── userList.js # Renders the hamburger menu (user list)
-├── wishlistData.js # Wishlist CRUD (Firestore reads/writes)
-├── wishlistUI.js # Renders own wishlist (view + edit modes)
-├── viewWishList.js # Renders another user's wishlist (read-only)
-├── profile.js # Profile data ops (name, partner, email, password)
-├── profileUI.js # Renders profile page + wires its buttons
-├── settingsUI.js # Theme load/save
-├── draw.js # Draw year, matching algorithm, run/clear/reset
-└── drawUI.js # Renders draw page + admin buttons
+![Project structure showing the repository layout: index.html, README.md, docs/, css/, and js/](./docs/project-structure.png)
 
 
 ### File responsibilities
