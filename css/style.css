@@ -1,3 +1,27 @@
+/* ============================================================
+   BASE
+   ============================================================ */
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fafafa;
+  color: #333;
+}
+
+input, button {
+  padding: 8px;
+  margin: 4px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   APP HEADER
+   ============================================================ */
 #app-header {
   display: none;
   flex-direction: column;
@@ -6,79 +30,31 @@
   padding-bottom: 10px;
   border-bottom: 1px solid #ddd;
 }
+
 #app-header h1 {
   margin: 0;
   width: 100%;
   text-align: center;
 }
-#profile-link {
-  text-decoration: none;
-  color: #1a73e8;
-  font-weight: 500;
-  margin-bottom: 4px;
+
+#home-title {
+  padding-top: 15px;
 }
-#profile-link:hover {
-  text-decoration: underline;
-}
-#profile-menu {
-  position: relative;
-  align-self: flex-end;
-}
-#profile-dropdown {
-  position: absolute;
-  right: 0;
-  top: 100%;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  min-width: 140px;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-}
-#profile-dropdown a {
-  padding: 10px 14px;
-  text-decoration: none;
-  color: #333;
-  font-size: 0.95em;
-}
-#profile-dropdown a:hover {
-  background: #f0f0f0;
-}
-#profile-dropdown a + a {
-  border-top: 1px solid #eee;
-}
-/* Profile view */
-.profile-section {
-  margin: 18px 0;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #eee;
-}
-.profile-section label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-.profile-section input,
-.profile-section select {
-  width: 100%;
-  box-sizing: border-box;
-}
-.profile-msg {
-  margin-top: 4px;
-  font-size: 0.9em;
-}
-/* Header top row: hamburger left, profile right */
+
 #header-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
 }
+
+/* ============================================================
+   HAMBURGER MENU (LEFT)
+   ============================================================ */
 #user-menu {
   position: relative;
 }
+
 #user-menu-btn {
   background: none;
   border: none;
@@ -87,9 +63,11 @@
   padding: 4px 8px;
   color: #333;
 }
+
 #user-menu-btn:hover {
   color: #1a73e8;
 }
+
 #user-dropdown {
   position: absolute;
   left: 0;
@@ -103,6 +81,7 @@
   display: flex;
   flex-direction: column;
 }
+
 #user-dropdown a {
   padding: 10px 14px;
   text-decoration: none;
@@ -110,64 +89,86 @@
   font-size: 0.95em;
   white-space: nowrap;
 }
+
 #user-dropdown a:hover {
   background: #f0f0f0;
 }
+
 #user-dropdown a + a {
   border-top: 1px solid #eee;
 }
 
-/* Placeholder for future purchase check-off */
-.purchase-slot {
-  margin-top: 6px;
+/* ============================================================
+   PROFILE MENU (RIGHT)
+   ============================================================ */
+#profile-menu {
+  position: relative;
+  align-self: flex-end;
 }
-#home-title {
-    padding-top: 15px;
+
+#profile-link {
+  text-decoration: none;
+  color: #1a73e8;
+  font-weight: 500;
+  margin-bottom: 4px;
 }
+
+#profile-link:hover {
+  text-decoration: underline;
+}
+
+#profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 140px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+#profile-dropdown a {
+  padding: 10px 14px;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.95em;
+}
+
+#profile-dropdown a:hover {
+  background: #f0f0f0;
+}
+
+#profile-dropdown a + a {
+  border-top: 1px solid #eee;
+}
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
 #login-title {
-    text-align: center;
+  text-align: center;
 }
+
 #login-btn {
-    background-color: #21e81a;
+  background-color: #21e81a;
 }
-.hidden {
-  display: none !important;
-}
-body {
-  font-family: system-ui, sans-serif;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-  background: #fafafa;
-  color : #333;
-}
-input, button {
-  padding: 8px;
-  margin: 4px 0;
-}
+
 #login-error {
   color: red;
 }
+
 #reset-message {
   margin-top: 8px;
   font-size: 0.95em;
 }
-.delete-btn, .cancel-btn {
-  margin-left: 10px;
-  background-color: #d93025;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.edit-btn {
-  margin-left: 10px;
-  background-color: #1a73e8;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
+
+/* ============================================================
+   BUTTONS (SHARED)
+   ============================================================ */
 .save-btn {
   margin-left: 10px;
   background-color: #21e81a;
@@ -176,38 +177,52 @@ input, button {
   border-radius: 4px;
   cursor: pointer;
 }
-.gift-description {
-  margin-top: 6px;
-  color: #555;
-  font-size: 0.9em;
-  padding-left: 10px;
-  padding-bottom: 10px;
-  border-left: 2px solid #ddd;
+
+.edit-btn {
+  margin-left: 10px;
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
 }
-#wishlist-list li {
-  padding: 8px;
-  border-bottom: 1px solid #eee;
+
+.delete-btn, .cancel-btn {
+  margin-left: 10px;
+  background-color: #d93025;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
 }
-.delete-btn:hover, .cancel-btn:hover {
-  background-color: #c52a20;
-}
-.edit-btn:hover {
-  background-color: #1765cc;
-}
+
 .save-btn:hover, .login-btn:hover {
   background-color: #1ed417;
 }
-.delete-btn:active, .cancel-btn:active {
-  background-color: #b3261e;
+
+.edit-btn:hover {
+  background-color: #1765cc;
 }
-.edit-btn:active {
-  background-color: #1558b0;
+
+.delete-btn:hover, .cancel-btn:hover {
+  background-color: #c52a20;
 }
+
 .save-btn:active, .login-btn:active {
   background-color: #1bbf15;
 }
 
-/* Wishlist header + add button */
+.edit-btn:active {
+  background-color: #1558b0;
+}
+
+.delete-btn:active, .cancel-btn:active {
+  background-color: #b3261e;
+}
+
+/* ============================================================
+   WISHLIST
+   ============================================================ */
 .wishlist-header {
   display: flex;
   align-items: center;
@@ -216,9 +231,11 @@ input, button {
   margin-bottom: 10px;
   padding-bottom: 6px;
 }
+
 .wishlist-header h3 {
   margin: 8px 0;
 }
+
 .add-btn {
   background-color: #1a73e8;
   color: white;
@@ -234,12 +251,15 @@ input, button {
   align-items: center;
   justify-content: center;
 }
+
 .add-btn:hover {
   background-color: #1765cc;
 }
+
 .add-btn:active {
   background-color: #1558b0;
 }
+
 #add-gift-form {
   margin: 10px 0;
   padding: 12px;
@@ -247,16 +267,109 @@ input, button {
   border-radius: 6px;
   background: white;
 }
-/* Dark mode */
+
+#wishlist-list li {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.gift-description {
+  margin-top: 6px;
+  color: #555;
+  font-size: 0.9em;
+  padding-left: 10px;
+  padding-bottom: 10px;
+  border-left: 2px solid #ddd;
+}
+
+/* ============================================================
+   SHOPPING-FOR BANNER
+   ============================================================ */
+#shopping-for-banner {
+  margin-bottom: 12px;
+  padding: 10px;
+  background: #eef4ff;
+  border-left: 3px solid #1a73e8;
+  border-radius: 4px;
+}
+
+#shopping-for-name {
+  font-weight: 700;
+}
+
+/* ============================================================
+   DRAW PAGE
+   ============================================================ */
+#draw-progress {
+  font-size: 0.95em;
+}
+
+#draw-view-wishlist-btn, #shopping-for-view-btn {
+  display: block;
+  margin: 8px auto 0;
+}
+
+#danger-zone {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px dashed #bbb;
+}
+
+.danger-label {
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #d93025;
+  margin-bottom: 6px;
+}
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+.profile-section {
+  margin: 18px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.profile-section label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.profile-section input,
+.profile-section select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.profile-msg {
+  margin-top: 4px;
+  font-size: 0.9em;
+}
+
+/* ============================================================
+   FUTURE: PURCHASE CHECK-OFF
+   ============================================================ */
+.purchase-slot {
+  margin-top: 6px;
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
 body.dark {
   background: #2b2b2b;
   color: #f0f0f0;
 }
+
 body.dark #app-header,
 body.dark .wishlist-header,
 body.dark .profile-section {
   border-color: #555;
 }
+
 body.dark #profile-dropdown,
 body.dark #user-dropdown,
 body.dark #add-gift-form {
@@ -264,37 +377,51 @@ body.dark #add-gift-form {
   border-color: #555;
   color: #f0f0f0;
 }
+
 body.dark #profile-dropdown a,
 body.dark #user-dropdown a {
   color: #f0f0f0;
 }
+
 body.dark #profile-dropdown a:hover,
 body.dark #user-dropdown a:hover {
   background: #4a4a4a;
 }
+
 body.dark #profile-dropdown a + a,
 body.dark #user-dropdown a + a,
 body.dark #wishlist-list li {
   border-color: #444;
 }
+
 body.dark .gift-description {
   color: #bbb;
   border-color: #555;
 }
+
 body.dark input,
 body.dark select {
   background: #3a3a3a;
   color: #f0f0f0;
   border: 1px solid #555;
 }
+
 body.dark #user-menu-btn {
   color: #f0f0f0;
 }
+
 body.dark #profile-link {
   color: #6aa9ff;
 }
 
-/* Mobile adjustments */
+body.dark #shopping-for-banner {
+  background: #2a3550;
+  border-left-color: #6aa9ff;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
 @media (max-width: 600px) {
   body {
     padding: 12px;

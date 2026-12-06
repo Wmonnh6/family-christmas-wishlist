@@ -1,3 +1,6 @@
+/* ============================================================
+   IMPORTS
+   ============================================================ */
 import { auth, db } from './firebase.js';
 import { verifyBeforeUpdateEmail, updatePassword, EmailAuthProvider,
          reauthenticateWithCredential }
@@ -5,6 +8,9 @@ import { verifyBeforeUpdateEmail, updatePassword, EmailAuthProvider,
 import { doc, getDoc, setDoc, collection, getDocs, writeBatch }
   from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 
+/* ============================================================
+   LOAD PROFILE DATA
+   ============================================================ */
 export async function loadProfileData(uid) {
   const userDoc = await getDoc(doc(db, 'users', uid));
   const data = userDoc.exists() ? userDoc.data() : {};
@@ -15,6 +21,9 @@ export async function loadProfileData(uid) {
   };
 }
 
+/* ============================================================
+   PARTNER SELECT (DROPDOWN)
+   ============================================================ */
 export async function populatePartnerSelect(currentUid, selectedUid) {
   const select = document.getElementById('profile-partner-select');
   select.innerHTML = '';
@@ -39,10 +48,16 @@ export async function populatePartnerSelect(currentUid, selectedUid) {
   });
 }
 
+/* ============================================================
+   SAVE DISPLAY NAME
+   ============================================================ */
 export async function saveDisplayName(uid, name) {
   await setDoc(doc(db, 'users', uid), { name }, { merge: true });
 }
 
+/* ============================================================
+   SAVE PARTNER (BIDIRECTIONAL)
+   ============================================================ */
 export async function savePartner(uid, partnerUid) {
   const batch = writeBatch(db);
 
@@ -64,6 +79,9 @@ export async function savePartner(uid, partnerUid) {
   await batch.commit();
 }
 
+/* ============================================================
+   EMAIL CHANGE (VERIFICATION REQUIRED)
+   ============================================================ */
 export async function requestEmailChange(newEmail) {
   try {
     await verifyBeforeUpdateEmail(auth.currentUser, newEmail);
@@ -73,6 +91,9 @@ export async function requestEmailChange(newEmail) {
   }
 }
 
+/* ============================================================
+   PASSWORD CHANGE (REAUTH REQUIRED)
+   ============================================================ */
 export async function changePassword(currentPassword, newPassword) {
   try {
     const credential = EmailAuthProvider.credential(

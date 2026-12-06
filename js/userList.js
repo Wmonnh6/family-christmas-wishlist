@@ -1,22 +1,30 @@
+/* ============================================================
+   IMPORTS
+   ============================================================ */
 import { db } from './firebase.js';
 import { collection, getDocs }
   from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 
-export async function renderUserMenu(currentUid, onSelectUser) {
+/* ============================================================
+   RENDER USER MENU (HAMBURGER DROPDOWN)
+   Builds the left-side hamburger menu:
+     1. "My Wishlist"
+     2. "Draw Person"
+     3. Every other user as "Name's Wishlist" (or email fallback)
+   ============================================================ */
+export async function renderUserMenu(currentUid, onSelectUser, onSelectDraw) {
   const menu = document.getElementById('user-dropdown');
   menu.innerHTML = '';
 
-  // "My Wishlist" always first
-  const myLink = document.createElement('a');
-  myLink.href = '#';
-  myLink.textContent = 'My Wishlist';
-  myLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    onSelectUser(currentUid, true);
-  });
-  menu.appendChild(myLink);
+  /* ----------------------------------------------------------
+     Static entries
+     ---------------------------------------------------------- */
+  appendStaticEntry(menu, 'My Wishlist', () => onSelectUser(currentUid, true));
+  appendStaticEntry(menu, 'Draw Person', () => onSelectDraw());
 
-  // All other users
+  /* ----------------------------------------------------------
+     Other users
+     ---------------------------------------------------------- */
   const snap = await getDocs(collection(db, 'users'));
   snap.forEach((docSnap) => {
     if (docSnap.id === currentUid) return;
@@ -25,13 +33,22 @@ export async function renderUserMenu(currentUid, onSelectUser) {
       ? `${data.name}'s Wishlist`
       : `${data.email || 'Unknown'}'s Wishlist`;
 
-    const link = document.createElement('a');
-    link.href = '#';
-    link.textContent = label;
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      onSelectUser(docSnap.id, false);
-    });
-    menu.appendChild(link);
+    appendStaticEntry(menu, label, () => onSelectUser(docSnap.id, false));
   });
+}
+
+/* ============================================================
+   HELPER: APPEND MENU ENTRY
+   Creates an <a> element, prevents default navigation, and
+   wires it to the given click callback.
+   ============================================================ */
+function appendStaticEntry(menu, text, onClick) {
+  const link = document.createElement('a');
+  link.href = '#';
+  link.textContent = text;
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    onClick();
+  });
+  menu.appendChild(link);
 }

@@ -1,3 +1,6 @@
+/* ============================================================
+   IMPORTS
+   ============================================================ */
 import { auth, db } from './firebase.js';
 import { setupAuth } from './auth.js';
 import { renderWishlist } from './wishlistUI.js';
@@ -7,10 +10,15 @@ import { renderUserMenu } from './userList.js';
 import { renderOtherWishlist } from './viewWishList.js';
 import { applySavedTheme, saveTheme } from './settingsUI.js';
 import { renderProfile, setupProfileHandlers } from './profileUI.js';
+import { renderDrawPage, setupDrawHandlers } from './drawUI.js';
+import { getDrawYear } from './draw.js';
 import { signOut } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
 import { doc, getDoc, setDoc }
   from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 
+/* ============================================================
+   LOGIN
+   ============================================================ */
 async function handleLogin(user) {
   const userDoc = await getDoc(doc(db, 'users', user.uid));
   let displayName;
@@ -35,10 +43,14 @@ async function handleLogin(user) {
   document.getElementById('profile-link').textContent = displayName;
 
   await renderWishlist(user.uid);
-  await renderUserMenu(user.uid, onSelectUser);
+  await renderUserMenu(user.uid, onSelectUser, onSelectDraw);
   await applySavedTheme(user.uid);
+  await updateShoppingBanner(user.uid);
 }
 
+/* ============================================================
+   VIEW NAVIGATION
+   ============================================================ */
 async function onSelectUser(uid, isSelf) {
   // Close both dropdowns
   document.getElementById('user-dropdown').classList.add('hidden');
@@ -50,6 +62,7 @@ async function onSelectUser(uid, isSelf) {
 
   profileView.classList.add('hidden');
   document.getElementById('settings-view').classList.add('hidden');
+  document.getElementById('draw-view').classList.add('hidden');
 
   if (isSelf) {
     otherView.classList.add('hidden');
@@ -63,13 +76,52 @@ async function onSelectUser(uid, isSelf) {
   }
 }
 
-// ----- Profile dropdown -----
+async function onSelectDraw() {
+  document.getElementById('user-dropdown').classList.add('hidden');
+  document.getElementById('profile-dropdown').classList.add('hidden');
+
+  document.getElementById('my-wishlist-view').classList.add('hidden');
+  document.getElementById('other-wishlist-view').classList.add('hidden');
+  document.getElementById('profile-view').classList.add('hidden');
+  document.getElementById('settings-view').classList.add('hidden');
+  document.getElementById('draw-view').classList.remove('hidden');
+
+  const user = auth.currentUser;
+  if (user) await renderDrawPage(user.uid);
+}
+
+/* ============================================================
+   SHOPPING-FOR BANNER
+   ============================================================ */
+async function updateShoppingBanner(uid) {
+  const year = await getDrawYear();
+  const snap = await getDoc(doc(db, 'users', uid));
+  const me = snap.exists() ? snap.data() : {};
+  const banner = document.getElementById('shopping-for-banner');
+  const nameEl = document.getElementById('shopping-for-name');
+  const viewBtn = document.getElementById('shopping-for-view-btn');
+
+  if (me.drawnUid && me.drawYear === year) {
+    const chosenSnap = await getDoc(doc(db, 'users', me.drawnUid));
+    const chosen = chosenSnap.exists() ? chosenSnap.data() : {};
+    const label = (chosen.name && chosen.name.trim() !== '') ? chosen.name : (chosen.email || 'Unknown');
+    nameEl.textContent = label;
+    banner.classList.remove('hidden');
+    viewBtn.dataset.uid = me.drawnUid;
+  } else {
+    banner.classList.add('hidden');
+    viewBtn.dataset.uid = '';
+  }
+}
+
+/* ============================================================
+   HEADER MENUS (HAMBURGER + PROFILE)
+   ============================================================ */
 document.getElementById('profile-link').addEventListener('click', (e) => {
   e.preventDefault();
   document.getElementById('profile-dropdown').classList.toggle('hidden');
 });
 
-// ----- Hamburger dropdown -----
 document.getElementById('user-menu-btn').addEventListener('click', (e) => {
   e.preventDefault();
   document.getElementById('user-dropdown').classList.toggle('hidden');
@@ -87,6 +139,9 @@ document.addEventListener('click', (e) => {
   }
 });
 
+/* ============================================================
+   PROFILE DROPDOWN ACTIONS
+   ============================================================ */
 document.getElementById('menu-logout').addEventListener('click', async (e) => {
   e.preventDefault();
   await signOut(auth);
@@ -97,8 +152,9 @@ document.getElementById('menu-profile').addEventListener('click', async (e) => {
   document.getElementById('profile-dropdown').classList.add('hidden');
   document.getElementById('my-wishlist-view').classList.add('hidden');
   document.getElementById('other-wishlist-view').classList.add('hidden');
-  document.getElementById('settings-view').classList.add('hidden');   // ← add this
+  document.getElementById('settings-view').classList.add('hidden');
   document.getElementById('profile-view').classList.remove('hidden');
+  document.getElementById('draw-view').classList.add('hidden');
   const user = auth.currentUser;
   if (!user) return;
   await renderProfile(user.uid);
@@ -111,6 +167,7 @@ document.getElementById('menu-settings').addEventListener('click', async (e) => 
   document.getElementById('other-wishlist-view').classList.add('hidden');
   document.getElementById('profile-view').classList.add('hidden');
   document.getElementById('settings-view').classList.remove('hidden');
+  document.getElementById('draw-view').classList.add('hidden');
 
   const user = auth.currentUser;
   if (user) {
@@ -120,7 +177,9 @@ document.getElementById('menu-settings').addEventListener('click', async (e) => 
   }
 });
 
-// ----- Add Gift form toggle -----
+/* ============================================================
+   ADD GIFT FORM
+   ============================================================ */
 const addGiftForm = document.getElementById('add-gift-form');
 
 document.getElementById('add-gift-btn').addEventListener('click', () => {
@@ -153,17 +212,24 @@ document.getElementById('save-gift-btn').addEventListener('click', async () => {
   await renderWishlist(user.uid);
 });
 
-setupAuth(handleLogin, null);
+/* ============================================================
+   SHOPPING-FOR BANNER BUTTON
+   ============================================================ */
+document.getElementById('shopping-for-view-btn').addEventListener('click', async (e) => {
+  const uid = e.target.dataset.uid;
+  if (uid) await onSelectUser(uid, false);
+});
 
-setupProfileHandlers((newDisplayName) => {
-    document.getElementById('profile-link').textContent = newDisplayName;
-  });
-
+/* ============================================================
+   THEME
+   ============================================================ */
 document.getElementById('theme-select').addEventListener('change', async (e) => {
   await saveTheme(e.target.value);
 });
 
-// ----- Forgot Password -----
+/* ============================================================
+   FORGOT PASSWORD
+   ============================================================ */
 const resetForm = document.getElementById('reset-form');
 const resetMessage = document.getElementById('reset-message');
 
@@ -189,5 +255,27 @@ document.getElementById('send-reset-btn').addEventListener('click', async () => 
   } else {
     resetMessage.textContent = 'Something went wrong. Please try again.';
     resetMessage.style.color = 'red';
+  }
+});
+
+/* ============================================================
+   MODULE SETUP (runs once at load)
+   ============================================================ */
+setupAuth(handleLogin, null);
+
+setupProfileHandlers((newDisplayName) => {
+  document.getElementById('profile-link').textContent = newDisplayName;
+});
+
+setupDrawHandlers(async (arg) => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  if (typeof arg === 'string') {
+    // "View Their Wishlist" was clicked
+    await onSelectUser(arg, false);
+  } else {
+    // Draw or reset completed — refresh the banner
+    await updateShoppingBanner(user.uid);
   }
 });

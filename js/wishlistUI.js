@@ -1,6 +1,14 @@
+/* ============================================================
+   IMPORTS
+   ============================================================ */
 import { getWishlist, ensureWishlist, updateGift, deleteGift }
   from './wishlistData.js';
 
+/* ============================================================
+   RENDER WISHLIST
+   Fetches the current user's items (creating an empty doc if
+   none exists yet) and renders each one in view mode.
+   ============================================================ */
 export async function renderWishlist(uid) {
   const listEl = document.getElementById('wishlist-list');
   listEl.innerHTML = '';
@@ -17,13 +25,23 @@ export async function renderWishlist(uid) {
   });
 }
 
+/* ============================================================
+   VIEW MODE
+   Renders one item as: title [link] [description] [edit] [delete]
+   ============================================================ */
 function renderViewMode(li, item, index, uid) {
   li.innerHTML = '';
 
+  /* ----------------------------------------------------------
+     Title
+     ---------------------------------------------------------- */
   const titleSpan = document.createElement('span');
   titleSpan.textContent = item.title;
   li.appendChild(titleSpan);
 
+  /* ----------------------------------------------------------
+     Optional product link
+     ---------------------------------------------------------- */
   if (item.link) {
     li.appendChild(document.createTextNode(' — '));
     const linkEl = document.createElement('a');
@@ -34,6 +52,9 @@ function renderViewMode(li, item, index, uid) {
     li.appendChild(linkEl);
   }
 
+  /* ----------------------------------------------------------
+     Optional description
+     ---------------------------------------------------------- */
   if (item.description) {
     const descDiv = document.createElement('div');
     descDiv.textContent = item.description;
@@ -41,12 +62,18 @@ function renderViewMode(li, item, index, uid) {
     li.appendChild(descDiv);
   }
 
+  /* ----------------------------------------------------------
+     Edit button (switches this row to edit mode)
+     ---------------------------------------------------------- */
   const editBtn = document.createElement('button');
   editBtn.textContent = '✎';
   editBtn.classList.add('edit-btn');
   editBtn.addEventListener('click', () => renderEditMode(li, item, index, uid));
   li.appendChild(editBtn);
 
+  /* ----------------------------------------------------------
+     Delete button (with confirmation)
+     ---------------------------------------------------------- */
   const deleteBtn = document.createElement('button');
   deleteBtn.textContent = '🗙';
   deleteBtn.classList.add('delete-btn');
@@ -59,9 +86,17 @@ function renderViewMode(li, item, index, uid) {
   li.appendChild(deleteBtn);
 }
 
+/* ============================================================
+   EDIT MODE
+   Replaces this row's contents with editable inputs for title,
+   link, and description, plus Save and Cancel buttons.
+   ============================================================ */
 function renderEditMode(li, item, index, uid) {
   li.innerHTML = '';
 
+  /* ----------------------------------------------------------
+     Inputs
+     ---------------------------------------------------------- */
   const titleInput = document.createElement('input');
   titleInput.type = 'text';
   titleInput.value = item.title;
@@ -77,6 +112,9 @@ function renderEditMode(li, item, index, uid) {
   descInput.value = item.description || '';
   descInput.placeholder = 'Description (optional)';
 
+  /* ----------------------------------------------------------
+     Save button (writes changes, then re-renders)
+     ---------------------------------------------------------- */
   const saveBtn = document.createElement('button');
   saveBtn.textContent = 'Save';
   saveBtn.classList.add('save-btn');
@@ -91,6 +129,9 @@ function renderEditMode(li, item, index, uid) {
     await renderWishlist(uid);
   });
 
+  /* ----------------------------------------------------------
+     Cancel button (discards changes, re-renders)
+     ---------------------------------------------------------- */
   const cancelBtn = document.createElement('button');
   cancelBtn.textContent = 'Cancel';
   cancelBtn.classList.add('cancel-btn');

@@ -1,12 +1,26 @@
+/* ============================================================
+   IMPORTS
+   ============================================================ */
 import { db } from './firebase.js';
 import { doc, getDoc, setDoc }
   from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 
+/* ============================================================
+   GET WISHLIST
+   Returns the items array, or null if the document doesn't exist.
+   The null return lets callers distinguish "empty wishlist" from
+   "no wishlist yet" (which ensureWishlist uses to create one).
+   ============================================================ */
 export async function getWishlist(uid) {
   const snap = await getDoc(doc(db, 'wishlists', uid));
   return snap.exists() ? (snap.data().items || []) : null;
 }
 
+/* ============================================================
+   ENSURE WISHLIST
+   Creates an empty wishlist document if one doesn't exist.
+   Always returns the current (or newly created) items array.
+   ============================================================ */
 export async function ensureWishlist(uid) {
   const items = await getWishlist(uid);
   if (items === null) {
@@ -16,7 +30,10 @@ export async function ensureWishlist(uid) {
   return items;
 }
 
-// Add Gifts
+/* ============================================================
+   ADD GIFT
+   Appends a new item to the end of the items array.
+   ============================================================ */
 export async function addGift(uid, title, link, description) {
   const wishlistRef = doc(db, 'wishlists', uid);
   const wishlistDoc = await getDoc(wishlistRef);
@@ -25,7 +42,11 @@ export async function addGift(uid, title, link, description) {
   await setDoc(wishlistRef, { items }, { merge: true });
 }
 
-// Update Gifts
+/* ============================================================
+   UPDATE GIFT
+   Merges the given fields into the item at the given index.
+   Silently does nothing if the document or index is invalid.
+   ============================================================ */
 export async function updateGift(uid, index, updatedFields) {
   const wishlistRef = doc(db, 'wishlists', uid);
   const wishlistDoc = await getDoc(wishlistRef);
@@ -38,7 +59,11 @@ export async function updateGift(uid, index, updatedFields) {
   await setDoc(wishlistRef, { items }, { merge: true });
 }
 
-// Delete Gifts
+/* ============================================================
+   DELETE GIFT
+   Removes the item at the given index.
+   Silently does nothing if the document or index is invalid.
+   ============================================================ */
 export async function deleteGift(uid, index) {
   const wishlistRef = doc(db, 'wishlists', uid);
   const wishlistDoc = await getDoc(wishlistRef);

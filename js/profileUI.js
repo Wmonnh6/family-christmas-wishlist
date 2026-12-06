@@ -1,9 +1,15 @@
+/* ============================================================
+   IMPORTS
+   ============================================================ */
 import { auth } from './firebase.js';
 import {
   loadProfileData, populatePartnerSelect, saveDisplayName,
   savePartner, requestEmailChange, changePassword
 } from './profile.js';
 
+/* ============================================================
+   RENDER PROFILE PAGE
+   ============================================================ */
 export async function renderProfile(uid) {
   const data = await loadProfileData(uid);
 
@@ -20,7 +26,20 @@ export async function renderProfile(uid) {
   await populatePartnerSelect(uid, data.partnerUid);
 }
 
+/* ============================================================
+   SETUP HANDLERS
+   ============================================================ */
 export function setupProfileHandlers(onNameChanged) {
+  setupSaveNameHandler(onNameChanged);
+  setupSavePartnerHandler();
+  setupChangeEmailHandler();
+  setupChangePasswordHandler();
+}
+
+/* ============================================================
+   SAVE DISPLAY NAME
+   ============================================================ */
+function setupSaveNameHandler(onNameChanged) {
   document.getElementById('save-name-btn').addEventListener('click', async () => {
     const user = auth.currentUser;
     if (!user) return;
@@ -30,7 +49,12 @@ export function setupProfileHandlers(onNameChanged) {
     document.getElementById('name-msg').style.color = 'green';
     if (onNameChanged) onNameChanged(name || user.email);
   });
+}
 
+/* ============================================================
+   SAVE PARTNER
+   ============================================================ */
+function setupSavePartnerHandler() {
   document.getElementById('save-partner-btn').addEventListener('click', async () => {
     const user = auth.currentUser;
     if (!user) return;
@@ -39,7 +63,12 @@ export function setupProfileHandlers(onNameChanged) {
     document.getElementById('partner-msg').textContent = 'Partner saved.';
     document.getElementById('partner-msg').style.color = 'green';
   });
+}
 
+/* ============================================================
+   CHANGE EMAIL
+   ============================================================ */
+function setupChangeEmailHandler() {
   document.getElementById('change-email-btn').addEventListener('click', async () => {
     if (!auth.currentUser) return;
     const newEmail = document.getElementById('profile-email-input').value.trim();
@@ -54,7 +83,12 @@ export function setupProfileHandlers(onNameChanged) {
       msg.style.color = 'red';
     }
   });
+}
 
+/* ============================================================
+   CHANGE PASSWORD
+   ============================================================ */
+function setupChangePasswordHandler() {
   document.getElementById('change-password-btn').addEventListener('click', async () => {
     if (!auth.currentUser) return;
     const currentPw = document.getElementById('profile-current-password').value;
