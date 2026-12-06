@@ -4,7 +4,7 @@ import { renderWishlist } from './wishlistUI.js';
 import { addGift } from './wishlistData.js';
 import { requestPasswordReset } from './passwordReset.js';
 import { renderUserMenu } from './userList.js';
-import { renderOtherWishlist } from './viewWishlist.js';
+import { renderOtherWishlist } from './viewWishList.js';
 import { signOut } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
 import { doc, getDoc, setDoc }
   from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
