@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Family Christmas</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header id="app-header" style="display:none;">
+    <div id="header-top">
+      <div id="user-menu">
+        <button id="user-menu-btn" aria-label="Menu">☰</button>
+        <div id="user-dropdown" class="hidden"></div>
+      </div>
+      <div id="profile-menu">
+        <a href="#" id="profile-link"></a>
+        <div id="profile-dropdown" class="hidden">
+          <a href="#" id="menu-profile">Profile</a>
+          <a href="#" id="menu-settings">Settings</a>
+          <a href="#" id="menu-logout">Logout</a>
+        </div>
+      </div>
+    </div>
+    <h1 id="home-title">Christmas Wishlist</h1>
+  </header>
+
+  <div id="login-section">
+    <h1 id="login-title">Christmas Wishlist</h1>
+    <h3>Login</h3>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button id="login-btn">Login</button>
+    <button id="forgot-password-btn">Forgot Password</button>
+    <p id="login-error"></p>
+
+    <div id="reset-form" class="hidden">
+      <h3>Reset Password</h3>
+      <input type="email" id="reset-email" placeholder="Enter your email">
+      <button id="send-reset-btn" class="save-btn">Send Reset Email</button>
+      <button id="cancel-reset-btn" class="cancel-btn">Cancel</button>
+      <p id="reset-message"></p>
+    </div>
+  </div>
+
+  <div id="main-section" style="display:none;">
+    <div id="my-wishlist-view">
+      <div class="wishlist-header">
+        <h3>My Wishlist</h3>
+        <button id="add-gift-btn" class="add-btn">+</button>
+      </div>
+
+      <div id="add-gift-form" class="hidden">
+        <input type="text" id="gift-title" placeholder="Gift name">
+        <input type="text" id="gift-link" placeholder="Product link (optional)">
+        <input type="text" id="gift-description" placeholder="Description (optional)">
+        <button id="save-gift-btn" class="save-btn">Save</button>
+        <button id="cancel-gift-btn" class="cancel-btn">Cancel</button>
+      </div>
+
+      <ul id="wishlist-list"></ul>
+    </div>
+
+    <div id="other-wishlist-view" class="hidden">
+      <h3 id="other-wishlist-title"></h3>
+      <ul id="other-wishlist-list"></ul>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+#app-header {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+#app-header h1 {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+}
+#profile-link {
+  text-decoration: none;
+  color: #1a73e8;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+#profile-link:hover {
+  text-decoration: underline;
+}
+#profile-menu {
+  position: relative;
+  align-self: flex-end;
+}
+#profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 140px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+#profile-dropdown a {
+  padding: 10px 14px;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.95em;
+}
+#profile-dropdown a:hover {
+  background: #f0f0f0;
+}
+#profile-dropdown a + a {
+  border-top: 1px solid #eee;
+}
+/* Header top row: hamburger left, profile right */
+#header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+#user-menu {
+  position: relative;
+}
+#user-menu-btn {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  padding: 4px 8px;
+  color: #333;
+}
+#user-menu-btn:hover {
+  color: #1a73e8;
+}
+#user-dropdown {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 180px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+#user-dropdown a {
+  padding: 10px 14px;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+#user-dropdown a:hover {
+  background: #f0f0f0;
+}
+#user-dropdown a + a {
+  border-top: 1px solid #eee;
+}
+
+/* Placeholder for future purchase check-off */
+.purchase-slot {
+  margin-top: 6px;
+}
+#home-title {
+    padding-top: 15px;
+}
+#login-title {
+    text-align: center;
+}
+#login-btn {
+    background-color: #21e81a;
+}
+.hidden {
+  display: none !important;
+}
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fafafa;
+}
+input, button {
+  padding: 8px;
+  margin: 4px 0;
+}
+#login-error {
+  color: red;
+}
+#reset-message {
+  margin-top: 8px;
+  font-size: 0.95em;
+}
+.delete-btn, .cancel-btn {
+  margin-left: 10px;
+  background-color: #d93025;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.edit-btn {
+  margin-left: 10px;
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.save-btn {
+  margin-left: 10px;
+  background-color: #21e81a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.gift-description {
+  margin-top: 6px;
+  color: #555;
+  font-size: 0.9em;
+  padding-left: 10px;
+  padding-bottom: 10px;
+  border-left: 2px solid #ddd;
+}
+#wishlist-list li {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+.delete-btn:hover, .cancel-btn:hover {
+  background-color: #c52a20;
+}
+.edit-btn:hover {
+  background-color: #1765cc;
+}
+.save-btn:hover, .login-btn:hover {
+  background-color: #1ed417;
+}
+.delete-btn:active, .cancel-btn:active {
+  background-color: #b3261e;
+}
+.edit-btn:active {
+  background-color: #1558b0;
+}
+.save-btn:active, .login-btn:active {
+  background-color: #1bbf15;
+}
+
+/* Wishlist header + add button */
+.wishlist-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+}
+.wishlist-header h3 {
+  margin: 8px 0;
+}
+.add-btn {
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.2em;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.add-btn:hover {
+  background-color: #1765cc;
+}
+.add-btn:active {
+  background-color: #1558b0;
+}
+#add-gift-form {
+  margin: 10px 0;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  input, button {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 6px 0;
+  }
+
+  #add-gift-form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #wishlist-list button {
+    width: auto;
+    margin-left: 8px;
+    padding: 6px 10px;
+  }
+
+  #wishlist-list input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .save-btn, .cancel-btn {
+    width: auto;
+  }
+
+  .add-btn {
+    width: 32px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+}

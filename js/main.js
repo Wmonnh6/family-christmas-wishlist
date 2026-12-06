@@ -1,0 +1,162 @@
+import { auth, db } from './firebase.js';
+import { setupAuth } from './auth.js';
+import { renderWishlist } from './wishlistUI.js';
+import { addGift } from './wishlistData.js';
+import { requestPasswordReset } from './passwordReset.js';
+import { renderUserMenu } from './userList.js';
+import { renderOtherWishlist } from './viewWishlist.js';
+import { signOut } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
+import { doc, getDoc, setDoc }
+  from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
+
+async function handleLogin(user) {
+  const userDoc = await getDoc(doc(db, 'users', user.uid));
+  let displayName;
+
+  if (userDoc.exists()) {
+    const data = userDoc.data();
+    displayName = data.name || user.email;
+    // Backfill email if missing (needed for the user menu fallback)
+    if (!data.email) {
+      await setDoc(doc(db, 'users', user.uid), { email: user.email }, { merge: true });
+    }
+  } else {
+    await setDoc(doc(db, 'users', user.uid), {
+      name: '',
+      email: user.email,
+      partnerUid: '',
+      drawnBy: ''
+    });
+    displayName = user.email;
+  }
+
+  document.getElementById('profile-link').textContent = displayName;
+
+  await renderWishlist(user.uid);
+  await renderUserMenu(user.uid, onSelectUser);
+}
+
+async function onSelectUser(uid, isSelf) {
+  // Close both dropdowns
+  document.getElementById('user-dropdown').classList.add('hidden');
+  document.getElementById('profile-dropdown').classList.add('hidden');
+
+  const myView = document.getElementById('my-wishlist-view');
+  const otherView = document.getElementById('other-wishlist-view');
+
+  if (isSelf) {
+    otherView.classList.add('hidden');
+    myView.classList.remove('hidden');
+    const user = auth.currentUser;
+    if (user) await renderWishlist(user.uid);
+  } else {
+    myView.classList.add('hidden');
+    otherView.classList.remove('hidden');
+    await renderOtherWishlist(uid);
+  }
+}
+
+// ----- Profile dropdown -----
+document.getElementById('profile-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('profile-dropdown').classList.toggle('hidden');
+});
+
+// ----- Hamburger dropdown -----
+document.getElementById('user-menu-btn').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('user-dropdown').classList.toggle('hidden');
+});
+
+// Close both dropdowns on outside click
+document.addEventListener('click', (e) => {
+  const profileMenu = document.getElementById('profile-menu');
+  const userMenu = document.getElementById('user-menu');
+  if (profileMenu && !profileMenu.contains(e.target)) {
+    document.getElementById('profile-dropdown').classList.add('hidden');
+  }
+  if (userMenu && !userMenu.contains(e.target)) {
+    document.getElementById('user-dropdown').classList.add('hidden');
+  }
+});
+
+document.getElementById('menu-logout').addEventListener('click', async (e) => {
+  e.preventDefault();
+  await signOut(auth);
+});
+
+document.getElementById('menu-profile').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('profile-dropdown').classList.add('hidden');
+  console.log('Profile clicked');
+});
+
+document.getElementById('menu-settings').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('profile-dropdown').classList.add('hidden');
+  console.log('Settings clicked');
+});
+
+// ----- Add Gift form toggle -----
+const addGiftForm = document.getElementById('add-gift-form');
+
+document.getElementById('add-gift-btn').addEventListener('click', () => {
+  addGiftForm.classList.toggle('hidden');
+});
+
+document.getElementById('cancel-gift-btn').addEventListener('click', () => {
+  addGiftForm.classList.add('hidden');
+  document.getElementById('gift-title').value = '';
+  document.getElementById('gift-link').value = '';
+  document.getElementById('gift-description').value = '';
+});
+
+document.getElementById('save-gift-btn').addEventListener('click', async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const title = document.getElementById('gift-title').value.trim();
+  const link = document.getElementById('gift-link').value.trim();
+  const description = document.getElementById('gift-description').value.trim();
+  if (!title) return;
+
+  await addGift(user.uid, title, link, description);
+
+  document.getElementById('gift-title').value = '';
+  document.getElementById('gift-link').value = '';
+  document.getElementById('gift-description').value = '';
+  addGiftForm.classList.add('hidden');
+
+  await renderWishlist(user.uid);
+});
+
+setupAuth(handleLogin, null);
+
+// ----- Forgot Password -----
+const resetForm = document.getElementById('reset-form');
+const resetMessage = document.getElementById('reset-message');
+
+document.getElementById('forgot-password-btn').addEventListener('click', () => {
+  resetForm.classList.remove('hidden');
+  resetMessage.textContent = '';
+});
+
+document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+  resetForm.classList.add('hidden');
+  document.getElementById('reset-email').value = '';
+  resetMessage.textContent = '';
+});
+
+document.getElementById('send-reset-btn').addEventListener('click', async () => {
+  const email = document.getElementById('reset-email').value.trim();
+  if (!email) return;
+
+  const result = await requestPasswordReset(email);
+  if (result.success) {
+    resetMessage.textContent = 'If that email is registered, a reset link has been sent.';
+    resetMessage.style.color = 'green';
+  } else {
+    resetMessage.textContent = 'Something went wrong. Please try again.';
+    resetMessage.style.color = 'red';
+  }
+});
