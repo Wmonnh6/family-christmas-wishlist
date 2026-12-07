@@ -51,7 +51,11 @@ async function handleLogin(user) {
 /* ============================================================
    VIEW NAVIGATION
    ============================================================ */
+let navToken = 0;
+
 async function onSelectUser(uid, isSelf) {
+  const token = ++navToken;
+
   // Close both dropdowns
   document.getElementById('user-dropdown').classList.add('hidden');
   document.getElementById('profile-dropdown').classList.add('hidden');
@@ -74,6 +78,9 @@ async function onSelectUser(uid, isSelf) {
     otherView.classList.remove('hidden');
     await renderOtherWishlist(uid);
   }
+  // If a newer navigation started while we were loading,
+  // don't let this stale render finish affecting the UI.
+  if (token !== navToken) return;
 }
 
 async function onSelectDraw() {
@@ -84,10 +91,13 @@ async function onSelectDraw() {
   document.getElementById('other-wishlist-view').classList.add('hidden');
   document.getElementById('profile-view').classList.add('hidden');
   document.getElementById('settings-view').classList.add('hidden');
-  document.getElementById('draw-view').classList.remove('hidden');
-
+  
   const user = auth.currentUser;
-  if (user) await renderDrawPage(user.uid);
+  if (!user) return;
+
+  // Load data first, then reveal the view
+  await renderDrawPage(user.uid);
+  document.getElementById('draw-view').classList.remove('hidden');
 }
 
 /* ============================================================
@@ -153,11 +163,14 @@ document.getElementById('menu-profile').addEventListener('click', async (e) => {
   document.getElementById('my-wishlist-view').classList.add('hidden');
   document.getElementById('other-wishlist-view').classList.add('hidden');
   document.getElementById('settings-view').classList.add('hidden');
-  document.getElementById('profile-view').classList.remove('hidden');
   document.getElementById('draw-view').classList.add('hidden');
+  
   const user = auth.currentUser;
   if (!user) return;
+
+  // Load data first, then reveal the view
   await renderProfile(user.uid);
+  document.getElementById('profile-view').classList.remove('hidden');
 });
 
 document.getElementById('menu-settings').addEventListener('click', async (e) => {
@@ -166,7 +179,6 @@ document.getElementById('menu-settings').addEventListener('click', async (e) => 
   document.getElementById('my-wishlist-view').classList.add('hidden');
   document.getElementById('other-wishlist-view').classList.add('hidden');
   document.getElementById('profile-view').classList.add('hidden');
-  document.getElementById('settings-view').classList.remove('hidden');
   document.getElementById('draw-view').classList.add('hidden');
 
   const user = auth.currentUser;
@@ -175,6 +187,8 @@ document.getElementById('menu-settings').addEventListener('click', async (e) => 
     const theme = snap.exists() ? (snap.data().theme || 'light') : 'light';
     document.getElementById('theme-select').value = theme;
   }
+  // Show view after the select has been populated
+  document.getElementById('settings-view').classList.remove('hidden');
 });
 
 /* ============================================================

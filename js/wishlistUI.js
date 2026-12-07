@@ -4,25 +4,51 @@
 import { getWishlist, ensureWishlist, updateGift, deleteGift }
   from './wishlistData.js';
 
+  /* ============================================================
+   MODULE STATE
+   Guards against overlapping renders (race conditions).
+   ============================================================ */
+let renderWishlistPromise = null;
+
 /* ============================================================
    RENDER WISHLIST
    Fetches the current user's items (creating an empty doc if
    none exists yet) and renders each one in view mode.
    ============================================================ */
 export async function renderWishlist(uid) {
-  const listEl = document.getElementById('wishlist-list');
-  listEl.innerHTML = '';
-
-  let items = await getWishlist(uid);
-  if (items === null) {
-    items = await ensureWishlist(uid);
+  // If a render is already in flight, wait for it to finish first
+  if (renderWishlistPromise) {
+    try { await renderWishlistPromise; } catch { /* ignore */ }
   }
 
-  items.forEach((item, index) => {
-    const li = document.createElement('li');
-    renderViewMode(li, item, index, uid);
-    listEl.appendChild(li);
-  });
+  renderWishlistPromise = (async () => {
+    const listEl = document.getElementById('wishlist-list');
+    listEl.innerHTML = '';
+
+    let items = await getWishlist(uid);
+    if (items === null) {
+      items = await ensureWishlist(uid);
+    }
+
+    if (items.length === 0) {
+      const li = document.createElement('li');
+      li.textContent = 'No items yet. Add one with the + button.';
+      listEl.appendChild(li);
+      return;
+    }
+
+    items.forEach((item, index) => {
+      const li = document.createElement('li');
+      renderViewMode(li, item, index, uid);
+      listEl.appendChild(li);
+    });
+  })();
+
+  try {
+    await renderWishlistPromise;
+  } finally {
+    renderWishlistPromise = null;
+  }
 }
 
 /* ============================================================

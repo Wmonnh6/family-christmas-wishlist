@@ -17,6 +17,7 @@ export async function renderOtherWishlist(ownerUid) {
   const titleEl = document.getElementById('other-wishlist-title');
   const listEl = document.getElementById('other-wishlist-list');
   listEl.innerHTML = '';
+  titleEl.textContent = '';   // clear stale title during load
 
   /* ----------------------------------------------------------
      Title: "Name's Wishlist" or "Email's Wishlist"
